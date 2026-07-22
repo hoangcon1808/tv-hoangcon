@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <!-- Thêm meta description để tốt cho SEO khi up lên Vercel/Github -->
     <meta name="description" content="IPTV Player by Hoàng Con - Xem truyền hình trực tuyến">
     <link rel="icon" type="image/png" href="https://vanlinh.io.vn/wp-content/uploads/2024/04/fav.webp" />
     <title>IPTV by Hoàng Con</title>
-    
+
     <!-- Thư viện Player -->
     <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/dashjs@latest/dist/dash.all.min.js"></script>
@@ -113,8 +112,15 @@
             opacity: 1;
         }
 
-        #osd-title { font-weight: bold; font-size: 15px; }
-        #osd-info { font-size: 11px; color: var(--text-muted); }
+        #osd-title {
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        #osd-info {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
 
         .controls-bar {
             position: absolute;
@@ -129,7 +135,11 @@
             z-index: 10;
         }
 
-        .controls-left, .controls-right { display: flex; gap: 8px; align-items: center; }
+        .controls-left, .controls-right {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
 
         .btn {
             background: rgba(255, 255, 255, 0.15);
@@ -146,10 +156,18 @@
             transition: all 0.2s;
         }
 
-        .btn:hover { background: rgba(255, 255, 255, 0.25); }
-        .btn-primary { background: var(--accent); }
-        .btn-primary:hover { background: var(--accent-hover); }
-        
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
         .quality-select {
             background: rgba(15, 23, 42, 0.8);
             color: white;
@@ -182,7 +200,10 @@
             gap: 12px;
         }
 
-        .input-group { display: flex; gap: 8px; }
+        .input-group {
+            display: flex;
+            gap: 8px;
+        }
 
         .search-input, .input-text {
             width: 100%;
@@ -194,7 +215,10 @@
             font-size: 14px;
             outline: none;
         }
-        .search-input:focus, .input-text:focus { border-color: var(--accent); }
+
+        .search-input:focus, .input-text:focus {
+            border-color: var(--accent);
+        }
 
         .cors-box {
             position: fixed !important;
@@ -216,7 +240,11 @@
             transform: none !important;
         }
 
-        .cors-box span { color: #fff; font-weight: 600; white-space: nowrap; }
+        .cors-box span {
+            color: #fff;
+            font-weight: 600;
+            white-space: nowrap;
+        }
 
         .switch {
             position: relative;
@@ -224,23 +252,54 @@
             width: 40px;
             height: 20px;
         }
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider {
-            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
-            background-color: #475569; transition: .3s; border-radius: 20px;
-        }
-        .switch input:checked + .slider { background-color: var(--warning); }
-        .slider:before {
-            position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px;
-            background-color: white; transition: .3s; border-radius: 50%;
-        }
-        .switch input:checked + .slider:before { transform: translateX(20px); }
 
-        .divider { height: 1px; background: rgba(255,255,255,0.08); margin: 2px 0; }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #475569;
+            transition: .3s;
+            border-radius: 20px;
+        }
+
+        .switch input:checked + .slider {
+            background-color: var(--warning);
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        .switch input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        .divider {
+            height: 1px;
+            background: rgba(255,255,255,0.08);
+            margin: 2px 0;
+        }
 
         #playlist-container {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 10px;
         }
 
@@ -269,31 +328,100 @@
             box-shadow: 0 0 12px rgba(188, 19, 254, 0.2);
         }
 
-        .item-info { flex: 1; overflow: hidden; }
-        .item-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .playlist-item.playing .item-title { color: #d946ef; }
-        .item-url { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: monospace; }
+        .item-info {
+            flex: 1;
+            overflow: hidden;
+        }
 
-        .empty-text { text-align: center; padding: 35px; font-size: 14px; color: var(--text-muted); }
+        .item-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .playlist-item.playing .item-title {
+            color: #d946ef;
+        }
+
+        .item-url {
+            font-size: 11px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-family: monospace;
+        }
+
+        .empty-text {
+            text-align: center;
+            padding: 35px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
 
         @media (max-width: 992px) {
-            body { overflow-y: auto; padding-bottom: 50px; }
-            .main-wrapper { display: block; height: auto; width: 100%; }
-            .player-layer { width: 100%; height: auto; padding: 0; position: sticky; top: 0; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
-            #video-container { border-radius: 0; }
-            .main-content-bottom { height: auto; overflow-y: visible; padding: 12px 10px; }
-            #playlist-container { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
-            .playlist-item { padding: 10px; min-height: 66px; gap: 8px; }
-            .playlist-item:hover { transform: none; }
-            .item-title { font-size: 13px; }
-            .input-group { flex-direction: column; }
-            .controls-bar { padding: 8px 12px; }
-            .btn { padding: 5px 10px; font-size: 11px; }
-
+            body {
+                overflow-y: auto;
+                padding-bottom: 50px;
+            }
+            .main-wrapper {
+                display: block;
+                height: auto;
+                width: 100%;
+            }
+            .player-layer {
+                width: 100%;
+                height: auto;
+                padding: 0;
+                position: sticky;
+                top: 0;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            }
+            #video-container {
+                border-radius: 0;
+            }
+            .main-content-bottom {
+                height: auto;
+                overflow-y: visible;
+                padding: 12px 10px;
+            }
+            #playlist-container {
+                grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+                gap: 8px;
+            }
+            .playlist-item {
+                padding: 10px;
+                min-height: 66px;
+                gap: 8px;
+            }
+            .playlist-item:hover {
+                transform: none;
+            }
+            .item-title {
+                font-size: 13px;
+            }
+            .input-group {
+                flex-direction: column;
+            }
+            .controls-bar {
+                padding: 8px 12px;
+            }
+            .btn {
+                padding: 5px 10px;
+                font-size: 11px;
+            }
             .cors-box {
-                bottom: 0 !important; left: 0 !important; right: 0 !important;
-                border-radius: 12px 12px 0 0; border-width: 1px 0 0 0; padding: 14px 20px;
-                justify-content: space-between; background: #1e293b;
+                bottom: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                border-radius: 12px 12px 0 0;
+                border-width: 1px 0 0 0;
+                padding: 14px 20px;
+                justify-content: space-between;
+                background: #1e293b;
             }
         }
     </style>
@@ -301,16 +429,17 @@
 <body>
 
 <div class="main-wrapper">
+    <!-- KHU VỰC PHÁT VIDEO -->
     <div class="player-layer">
         <div id="video-container">
             <div id="osd-toast">
                 <div id="osd-title">Tên Kênh</div>
                 <div id="osd-info">Đang tải...</div>
             </div>
-
             <video id="video" autoplay playsinline controls></video>
+            
             <div class="clock-widget" id="clock">--:--</div>
-
+            
             <div class="controls-bar">
                 <div class="controls-left">
                     <button class="btn btn-primary" onclick="togglePiP()">📺 Thu nhỏ (PiP)</button>
@@ -325,26 +454,27 @@
         </div>
     </div>
 
+    <!-- KHU VỰC DANH SÁCH KÊNH -->
     <div class="main-content-bottom">
         <div class="source-box">
             <div class="input-group" style="flex-direction: column; gap: 5px;">
                 <span style="font-size: 12px; color: var(--accent); font-weight: bold;">📋 CHỌN DANH SÁCH PHÁT CÓ SẴN:</span>
                 <select id="playlist-preset-select" class="quality-select" style="width: 100%; padding: 12px; font-size: 14px;" onchange="loadPresetPlaylist(this.value)">
                     <option value="">-- Bấm vào đây để chọn Danh sách kênh --</option>
-                    <option value="https://raw.githubusercontent.com/t23-02/bongda/refs/heads/main/bongda.m3u">Nguồn 1: Trực tiếp 24/7</option>
-                    <option value="https://raw.githubusercontent.com/thcoban/ththethao/refs/heads/main/ttthethao.m3u">Nguồn 2: WC 2026</option>
-                    <option value="https://raw.githubusercontent.com/thcoban/thvn/refs/heads/main/coban.m3u">Nguồn 3: IPTV Cơ bản</option>
-                    <option value="https://raw.githubusercontent.com/hoangcon1808/IPTV_Auto_Update/refs/heads/main/vn.m3u">Nguồn 4: TV Hoàng Con</option>
+                    <option value="https://raw.githubusercontent.com/t23-02/bongda/refs/heads/main/bongda.m3u">Nguồn 1: Trực tiếp 24/7 (M3U)</option>
+                    <option value="https://raw.githubusercontent.com/thcoban/ththethao/refs/heads/main/ttthethao.m3u">Nguồn 2: WC 2026 (M3U)</option>
+                    <option value="https://raw.githubusercontent.com/thcoban/thvn/refs/heads/main/coban.m3u">Nguồn 3: IPTV Cơ bản (M3U)</option>
+                    <option value="https://raw.githubusercontent.com/hoangcon1808/IPTV_Auto_Update/refs/heads/main/vn.m3u">Nguồn 4: TV Hoàng Con (M3U)</option>
                 </select>
             </div>
-
+            
             <div class="divider" style="margin: 5px 0; text-align: center; font-size: 11px; color: var(--text-muted);">hoặc tự nhập link nguồn dưới đây</div>
-
+            
             <div class="input-group">
-                <input type="text" id="m3u-url-input" class="input-text" placeholder="Dán link M3U hoặc Raw Github vào đây...">
+                <input type="text" id="m3u-url-input" class="input-text" placeholder="Dán link M3U hoặc JSON vào đây...">
                 <button class="btn btn-primary" onclick="fetchM3uUrl()">Tải Danh Sách</button>
             </div>
-            
+
             <div class="cors-box">
                 <span>🛡️ Vượt CORS (Proxy Luồng)</span>
                 <label class="switch">
@@ -352,11 +482,11 @@
                     <span class="slider"></span>
                 </label>
             </div>
-            
+
             <div class="divider"></div>
             <input type="text" id="channel-search" class="search-input" placeholder="Nhập từ khóa tìm tên kênh..." oninput="filterChannels()">
         </div>
-        
+
         <div class="playlist-content-area">
             <div id="playlist-container">
                 <p class="empty-text">Vui lòng nạp hoặc chọn danh sách để hiển thị kênh.</p>
@@ -366,266 +496,321 @@
 </div>
 
 <script type="text/javascript">
-// LINK CLOUDFLARE WORKER PROXY
-const PROXY = "https://linh.linh9999py2025.workers.dev/?url=";
-
-const video = document.getElementById('video');
-const container = document.getElementById('playlist-container');
-const m3uUrlInput = document.getElementById('m3u-url-input');
-const proxyToggle = document.getElementById('proxy-stream-toggle');
-const qualitySelector = document.getElementById('quality-selector');
-
-let hlsEngine = null;
-let dashEngine = null;
-let currentUrl = "";
-
-// Đồng hồ realtime
-setInterval(() => {
-    const now = new Date();
-    document.getElementById('clock').innerText = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-}, 1000);
-
-/* KHU VỰC CẤU HÌNH TỪ KHÓA BẢO MẬT (CẦN BẬT CORS) */
-function checkSecureLink(url) {
-    if (!url) return false;
-    const lower = url.toLowerCase();
+    // LINK CLOUDFLARE WORKER PROXY
+    const PROXY = "https://linh.linh9999py2025.workers.dev/?url=";
     
-    const keywords = [
-        "vpsttt.vietanhtv.top/tv360/tv360.php",
-        "ddns.net",
-        "admin.php",
-        "duckdns"
-    ];
-    
-    return keywords.some(keyword => lower.includes(keyword));
-}
+    const video = document.getElementById('video');
+    const container = document.getElementById('playlist-container');
+    const m3uUrlInput = document.getElementById('m3u-url-input');
+    const proxyToggle = document.getElementById('proxy-stream-toggle');
+    const qualitySelector = document.getElementById('quality-selector');
 
-function applyProxy(url) {
-    if (!url) return url;
-    if (proxyToggle.checked) {
-        return PROXY + encodeURIComponent(url);
+    let hlsEngine = null;
+    let dashEngine = null;
+    let currentUrl = "";
+
+    // Đồng hồ realtime
+    setInterval(() => {
+        const now = new Date();
+        document.getElementById('clock').innerText = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+    }, 1000);
+
+    /* KHU VỰC CẤU HÌNH TỪ KHÓA BẢO MẬT (CẦN BẬT CORS) */
+    function checkSecureLink(url) {
+        if (!url) return false;
+        const lower = url.toLowerCase();
+        const keywords = [
+            "vpsttt.vietanhtv.top/tv360/tv360.php",
+            "ddns.net",
+            "admin.php",
+            "duckdns"
+        ];
+        return keywords.some(keyword => lower.includes(keyword));
     }
-    return url;
-}
 
-/* XỬ LÝ TẢI VÀ CHỌN LIST KÊNH */
-async function loadPresetPlaylist(url) {
-    if (!url) return;
-    m3uUrlInput.value = url;
-    await fetchM3uUrl();
-}
+    function applyProxy(url) {
+        if (!url) return url;
+        if (proxyToggle.checked) {
+            return PROXY + encodeURIComponent(url);
+        }
+        return url;
+    }
 
-async function fetchM3uUrl() {
-    const url = m3uUrlInput.value.trim();
-    if (!url) return;
-    container.innerHTML = `<p class="empty-text">⏳ Đang xử lý tải danh sách kênh...</p>`;
+    /* TẢI DỮ LIỆU TỪ URL */
+    async function loadPresetPlaylist(url) {
+        if (!url) return;
+        m3uUrlInput.value = url;
+        await fetchM3uUrl();
+    }
 
-    try {
-        let res = await fetch(url);
-        if (!res.ok) throw new Error("Tải trực tiếp thất bại");
-        const text = await res.text();
-        processM3UData(text);
-    } catch (e) {
-        console.log("Lỗi CORS nguồn, chuyển sang tải qua Proxy...");
+    async function fetchM3uUrl() {
+        const url = m3uUrlInput.value.trim();
+        if (!url) return;
+
+        container.innerHTML = `<p class="empty-text">⏳ Đang xử lý tải danh sách kênh...</p>`;
+
         try {
-            let resProxy = await fetch(PROXY + encodeURIComponent(url));
-            if (!resProxy.ok) throw new Error("Proxy thất bại");
-            const textProxy = await resProxy.text();
-            processM3UData(textProxy);
-        } catch (errProxy) {
-            container.innerHTML = `
+            let res = await fetch(url);
+            if (!res.ok) throw new Error("Tải trực tiếp thất bại");
+            const text = await res.text();
+            processData(text);
+        } catch (e) {
+            console.log("Lỗi CORS nguồn, chuyển sang tải qua Proxy...");
+            try {
+                let resProxy = await fetch(PROXY + encodeURIComponent(url));
+                if (!resProxy.ok) throw new Error("Proxy thất bại");
+                const textProxy = await resProxy.text();
+                processData(textProxy);
+            } catch (errProxy) {
+                container.innerHTML = `
                 <p class="empty-text" style="color:var(--danger)">
                     ❌ Không thể nạp danh sách.<br>
                     <span style="font-size:11px;color:#aaa">Mẹo: Link của bạn bảo mật cao hoặc Worker Proxy đã bị giới hạn.</span>
                 </p>`;
-        }
-    }
-}
-
-function processM3UData(text) {
-    container.innerHTML = "";
-    const lines = text.split(/\r?\n/);
-    let channels = [];
-    let title = "Kênh truyền hình";
-    let logo = ""; 
-
-    for (let line of lines) {
-        line = line.trim();
-        if (!line) continue;
-
-        if (line.startsWith("#EXTINF")) {
-            const logoMatch = line.match(/tvg-logo=["']([^"']+)["']/i);
-            logo = logoMatch ? logoMatch[1] : "";
-
-            const match = line.split(",");
-            title = match.slice(1).join(",") || "Kênh không tên";
-        } 
-        else if (line.startsWith("http")) {
-            channels.push({ title, url: line, logo: logo });
-            title = "Kênh truyền hình";
-            logo = ""; 
+            }
         }
     }
 
-    if (!channels.length) {
-        container.innerHTML = `<p class="empty-text">❌ File rỗng hoặc không đúng cấu trúc M3U</p>`;
-        return;
+    /* XỬ LÝ PHÂN LOẠI M3U VÀ JSON */
+    function processData(text) {
+        container.innerHTML = "";
+        let channels = [];
+
+        // 1. Thử phân tích dưới dạng JSON trước
+        try {
+            const jsonObj = JSON.parse(text.trim());
+            channels = extractChannelsFromJson(jsonObj);
+        } catch (e) {
+            // 2. Nếu thất bại (không phải chuẩn JSON), chuyển sang phân tích M3U
+            channels = parseM3U(text);
+        }
+
+        if (!channels || channels.length === 0) {
+            container.innerHTML = `<p class="empty-text">❌ File rỗng hoặc không tìm thấy cấu trúc dữ liệu kênh hợp lệ</p>`;
+            return;
+        }
+
+        renderChannels(channels);
     }
 
-    channels.forEach(ch => {
-        const div = document.createElement("div");
-        div.className = "playlist-item";
-        div.setAttribute('data-url', ch.url);
+    /* === PARSER CHO MỌI LOẠI JSON BẰNG ĐỆ QUY === */
+    function extractChannelsFromJson(data) {
+        let chs = [];
         
-        const imgHtml = ch.logo 
-            ? `<img src="${ch.logo}" alt="logo" style="width:40px; height:40px; object-fit:contain; border-radius:6px; background:#0f172a; padding:2px;" loading="lazy">`
-            : `<div style="width:40px; height:40px; border-radius:6px; background:var(--accent); display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:bold; color:#fff;">${ch.title.charAt(0).toUpperCase()}</div>`;
-
-        let shortUrl = ch.url;
-        if (ch.url.length > 35) {
-            shortUrl = ch.url.substring(0, 15) + "..." + ch.url.substring(ch.url.length - 15);
+        // Hàm duyệt đệ quy lùng sục mọi ngóc ngách của JSON
+        function traverse(obj) {
+            if (Array.isArray(obj)) {
+                obj.forEach(traverse);
+            } else if (typeof obj === 'object' && obj !== null) {
+                
+                // Các key phổ biến chứa link stream
+                let url = obj.url || obj.link || obj.stream || obj.stream_url || obj.file || obj.play_url || obj.src;
+                
+                // Kiểm tra xem nó có giống một đường dẫn web hoặc stream không
+                if (typeof url === 'string' && (url.startsWith('http') || url.startsWith('rtmp'))) {
+                    
+                    // Các key phổ biến chứa tên kênh
+                    let title = obj.title || obj.name || obj.channel_name || obj.tv || obj.channel || obj.id || "Kênh không tên";
+                    
+                    // Các key phổ biến chứa Logo
+                    let logo = obj.logo || obj.icon || obj.image || obj.thumb || obj.pic || obj.tvg_logo || obj["tvg-logo"] || "";
+                    
+                    chs.push({ title: String(title), url: String(url), logo: String(logo) });
+                } 
+                
+                // Tiếp tục đi sâu vào các lớp object con (nếu có)
+                Object.values(obj).forEach(traverse);
+            }
         }
-
-        div.innerHTML = `
-            ${imgHtml}
-            <div class="item-info">
-                <div class="item-title">${ch.title}</div>
-                <div class="item-url" title="${ch.url}">${shortUrl}</div>
-            </div>
-        `;
         
-        div.onclick = () => {
-            document.querySelectorAll('.playlist-item').forEach(el => el.classList.remove('playing'));
-            div.classList.add('playing');
-            playStream(ch.url, ch.title);
-        };
-        container.appendChild(div);
-    });
-}
-
-/* TRÌNH PHÁT STREAM IPTV CHUYÊN NGHIỆP */
-async function playStream(url, title = "Live") {
-    if (!url) return;
-    currentUrl = url;
-
-    qualitySelector.innerHTML = '<option value="-1">Tự động (Auto)</option>';
-    showToast(title, "Đang khởi tạo luồng...");
-
-    if (checkSecureLink(url)) {
-        proxyToggle.checked = true;
-        console.log("-> Nhận diện link bảo mật: TỰ ĐỘNG BẬT CORS.");
-    } else {
-        proxyToggle.checked = false;
-        console.log("-> Nhận diện link thường: TỰ ĐỘNG TẮT CORS để chạy trực tiếp.");
+        traverse(data);
+        return chs;
     }
 
-    let streamUrl = applyProxy(url);
+    /* === PARSER TRUYỀN THỐNG CHO M3U === */
+    function parseM3U(text) {
+        const lines = text.split(/\r?\n/);
+        let channels = [];
+        let title = "Kênh truyền hình";
+        let logo = "";
 
-    if (hlsEngine) { hlsEngine.destroy(); hlsEngine = null; }
-    if (dashEngine) { dashEngine.destroy(); dashEngine = null; }
+        for (let line of lines) {
+            line = line.trim();
+            if (!line) continue;
+            
+            if (line.startsWith("#EXTINF")) {
+                const logoMatch = line.match(/tvg-logo=["']([^"']+)["']/i);
+                logo = logoMatch ? logoMatch[1] : "";
+                const match = line.split(",");
+                title = match.slice(1).join(",") || "Kênh không tên";
+            } else if (line.startsWith("http")) {
+                channels.push({ title, url: line, logo: logo });
+                // Reset cho vòng lặp sau
+                title = "Kênh truyền hình";
+                logo = "";
+            }
+        }
+        return channels;
+    }
 
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
+    /* HIỂN THỊ DANH SÁCH LÊN GIAO DIỆN */
+    function renderChannels(channels) {
+        channels.forEach(ch => {
+            const div = document.createElement("div");
+            div.className = "playlist-item";
+            div.setAttribute('data-url', ch.url);
 
-    const cleanUrl = url.split('?')[0].toLowerCase();
+            const imgHtml = ch.logo 
+                ? `<img src="${ch.logo}" alt="logo" style="width:40px; height:40px; object-fit:contain; border-radius:6px; background:#0f172a; padding:2px;" loading="lazy">`
+                : `<div style="width:40px; height:40px; border-radius:6px; background:var(--accent); display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:bold; color:#fff;">${ch.title.charAt(0).toUpperCase()}</div>`;
 
-    if (cleanUrl.includes(".mpd")) {
-        dashEngine = dashjs.MediaPlayer().create();
-        dashEngine.initialize(video, streamUrl, true);
-        return;
-    } 
-    else if (cleanUrl.includes("m3u8") || checkSecureLink(url)) {
-        if (Hls.isSupported()) {
-            hlsEngine = new Hls({
-                maxBufferLength: 15,
-                enableWorker: true,
-                lowLatencyMode: true,
-                xhrSetup: function (xhr, url) {
-                    xhr.withCredentials = false;
-                }
-            });
+            let shortUrl = ch.url;
+            if (ch.url.length > 35) {
+                shortUrl = ch.url.substring(0, 15) + "..." + ch.url.substring(ch.url.length - 15);
+            }
 
-            hlsEngine.loadSource(streamUrl);
-            hlsEngine.attachMedia(video);
+            div.innerHTML = `
+                ${imgHtml}
+                <div class="item-info">
+                    <div class="item-title">${ch.title}</div>
+                    <div class="item-url" title="${ch.url}">${shortUrl}</div>
+                </div>
+            `;
 
-            hlsEngine.on(Hls.Events.MANIFEST_PARSED, () => {
-                video.play().catch(() => {
-                    video.muted = true;
-                    video.play();
-                });
-                showToast(title, proxyToggle.checked ? "Đang phát qua Proxy CORS" : "Đang phát trực tiếp");
-                buildQualityMenu();
-            });
+            div.onclick = () => {
+                document.querySelectorAll('.playlist-item').forEach(el => el.classList.remove('playing'));
+                div.classList.add('playing');
+                playStream(ch.url, ch.title);
+            };
 
-            hlsEngine.on(Hls.Events.ERROR, function (event, data) {
-                if (data.fatal) {
-                    if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-                        hlsEngine.startLoad();
-                    } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
-                        hlsEngine.recoverMediaError();
+            container.appendChild(div);
+        });
+    }
+
+    /* TRÌNH PHÁT STREAM IPTV CHUYÊN NGHIỆP */
+    async function playStream(url, title = "Live") {
+        if (!url) return;
+        
+        currentUrl = url;
+        qualitySelector.innerHTML = '<option value="-1">Tự động (Auto)</option>';
+        showToast(title, "Đang khởi tạo luồng...");
+
+        if (checkSecureLink(url)) {
+            proxyToggle.checked = true;
+            console.log("-> Nhận diện link bảo mật: TỰ ĐỘNG BẬT CORS.");
+        } else {
+            proxyToggle.checked = false;
+            console.log("-> Nhận diện link thường: TỰ ĐỘNG TẮT CORS để chạy trực tiếp.");
+        }
+
+        let streamUrl = applyProxy(url);
+
+        if (hlsEngine) {
+            hlsEngine.destroy();
+            hlsEngine = null;
+        }
+        if (dashEngine) {
+            dashEngine.destroy();
+            dashEngine = null;
+        }
+
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+
+        const cleanUrl = url.split('?')[0].toLowerCase();
+
+        if (cleanUrl.includes(".mpd")) {
+            dashEngine = dashjs.MediaPlayer().create();
+            dashEngine.initialize(video, streamUrl, true);
+            return;
+        } else if (cleanUrl.includes("m3u8") || checkSecureLink(url)) {
+            if (Hls.isSupported()) {
+                hlsEngine = new Hls({
+                    maxBufferLength: 15,
+                    enableWorker: true,
+                    lowLatencyMode: true,
+                    xhrSetup: function (xhr, url) {
+                        xhr.withCredentials = false;
                     }
-                }
-            });
-        } 
-        else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-            video.src = streamUrl;
-            video.play().catch(() => { video.muted = true; video.play(); });
+                });
+                
+                hlsEngine.loadSource(streamUrl);
+                hlsEngine.attachMedia(video);
+                
+                hlsEngine.on(Hls.Events.MANIFEST_PARSED, () => {
+                    video.play().catch(() => { video.muted = true; video.play(); });
+                    showToast(title, proxyToggle.checked ? "Đang phát qua Proxy CORS" : "Đang phát trực tiếp");
+                    buildQualityMenu();
+                });
+
+                hlsEngine.on(Hls.Events.ERROR, function (event, data) {
+                    if (data.fatal) {
+                        if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+                            hlsEngine.startLoad();
+                        } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+                            hlsEngine.recoverMediaError();
+                        }
+                    }
+                });
+            } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                video.src = streamUrl;
+                video.play().catch(() => { video.muted = true; video.play(); });
+            }
+            return;
         }
-        return;
+
+        video.src = streamUrl;
+        video.play().catch(() => { video.muted = true; video.play(); });
     }
 
-    video.src = streamUrl;
-    video.play().catch(() => { video.muted = true; video.play(); });
-}
-
-/* CÁC TÍNH NĂNG PHỤ TRỢ KHÁC */
-function buildQualityMenu() {
-    if (!hlsEngine) return;
-    hlsEngine.levels.forEach((level, index) => {
-        const name = level.height ? `${level.height}p` : `Luồng ${index + 1}`;
-        const opt = document.createElement('option');
-        opt.value = index;
-        opt.innerText = name;
-        qualitySelector.appendChild(opt);
-    });
-}
-
-function changeQuality(index) {
-    if (hlsEngine) hlsEngine.currentLevel = parseInt(index);
-}
-
-function togglePiP() {
-    if (document.pictureInPictureElement) {
-        document.exitPictureInPicture();
-    } else {
-        video.requestPictureInPicture().catch(() => alert("Thiết bị không hỗ trợ PiP"));
+    /* CÁC TÍNH NĂNG PHỤ TRỢ KHÁC */
+    function buildQualityMenu() {
+        if (!hlsEngine) return;
+        hlsEngine.levels.forEach((level, index) => {
+            const name = level.height ? `${level.height}p` : `Luồng ${index + 1}`;
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.innerText = name;
+            qualitySelector.appendChild(opt);
+        });
     }
-}
 
-function filterChannels() {
-    const q = document.getElementById('channel-search').value.toLowerCase().trim();
-    document.querySelectorAll('.playlist-item').forEach(el => {
-        const title = el.querySelector('.item-title').innerText.toLowerCase();
-        el.style.display = title.includes(q) ? "flex" : "none";
+    function changeQuality(index) {
+        if (hlsEngine) hlsEngine.currentLevel = parseInt(index);
+    }
+
+    function togglePiP() {
+        if (document.pictureInPictureElement) {
+            document.exitPictureInPicture();
+        } else {
+            video.requestPictureInPicture().catch(() => alert("Thiết bị không hỗ trợ PiP"));
+        }
+    }
+
+    function filterChannels() {
+        const q = document.getElementById('channel-search').value.toLowerCase().trim();
+        document.querySelectorAll('.playlist-item').forEach(el => {
+            const title = el.querySelector('.item-title').innerText.toLowerCase();
+            el.style.display = title.includes(q) ? "flex" : "none";
+        });
+    }
+
+    function showToast(title, info) {
+        const toast = document.getElementById('osd-toast');
+        document.getElementById('osd-title').innerText = title;
+        document.getElementById('osd-info').innerText = info;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // TỰ ĐỘNG NẠP SẴN LIST MẶC ĐỊNH KHI MỞ TRANG
+    window.addEventListener('DOMContentLoaded', () => {
+        const defaultM3u = "https://raw.githubusercontent.com/hoangcon1808/IPTV_Auto_Update/refs/heads/main/vn.m3u";
+        m3uUrlInput.value = defaultM3u;
+        document.getElementById('playlist-preset-select').value = defaultM3u;
+        fetchM3uUrl();
     });
-}
-
-function showToast(title, info) {
-    const toast = document.getElementById('osd-toast');
-    document.getElementById('osd-title').innerText = title;
-    document.getElementById('osd-info').innerText = info;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 3000);
-}
-
-// TỰ ĐỘNG NẠP SẴN LIST MẶC ĐỊNH KHI MỞ TRANG
-window.addEventListener('DOMContentLoaded', () => {
-    const defaultM3u = "https://raw.githubusercontent.com/hoangcon1808/IPTV_Auto_Update/refs/heads/main/vn.m3u";
-    m3uUrlInput.value = defaultM3u;
-    document.getElementById('playlist-preset-select').value = defaultM3u;
-    fetchM3uUrl();
-});
 </script>
 </body>
 </html>
